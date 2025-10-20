@@ -1,5 +1,28 @@
 #include <stdio.h>
 
+float calculate_average(int marks[3]) {
+    int sum = 0;
+    for (int j = 0; j < 3; j++) {
+        sum += marks[j];
+    }
+    return sum / 3.0;
+}
+
+char get_grade(float avg) {
+    if (avg >= 80) return 'A';
+    else if (avg >= 60) return 'B';
+    else if (avg >= 40) return 'C';
+    else return 'F';
+}
+
+int get_total(int marks[3]) {
+    int sum = 0;
+    for (int j = 0; j < 3; j++) {
+        sum += marks[j];
+    }
+    return sum;
+}
+
 int main() {
     int student_marks[3][3] = {
         {50, 60, 70},
@@ -8,21 +31,18 @@ int main() {
     };
     
     char student_name[3][10] = {"Ali", "Bob", "Cat"};
-    int i, j, sum;
     float average;
+    int i;
 
     for (i = 0; i < 3; i++) {
-        sum = 0;
-        for (j = 0; j < 3; j++) {
-            sum += student_marks[i][j];
-        }
-        average = sum / 3.0;
+        average = calculate_average(student_marks[i]);
+        char grade = get_grade(average);
 
-        if (average >= 80)
+        if (grade == 'A')
             printf("%s Grade A avg=%.2f\n", student_name[i], average);
-        else if (average >= 60)
+        else if (grade == 'B')
             printf("%s Grade B avg=%.2f\n", student_name[i], average);
-        else if (average >= 40)
+        else if (grade == 'C')
             printf("%s Grade C avg=%.2f\n", student_name[i], average);
         else
             printf("%s Fail avg=%.2f\n", student_name[i], average);
@@ -30,12 +50,9 @@ int main() {
 
     int maximum = 0, position = 0;
     for (i = 0; i < 3; i++) {
-        sum = 0;
-        for (j = 0; j < 3; j++) {
-            sum += student_marks[i][j];
-        }
-        if (sum > maximum) {
-            maximum = sum;
+        int total = get_total(student_marks[i]);
+        if (total > maximum) {
+            maximum = total;
             position = i;
         }
     }
